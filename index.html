@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>狮城地图册 · 新加坡好去处</title>
+  <meta name="claude:search" content="新加坡和周边好去处的中文地点合集。可按类型和地区筛选、搜索地点，并打开地图或小红书链接。页头是兰花、黄金雨和海浪插图。">
+  <style>
+    :root { --main: #14517f; --leaf: #2f7fbf; --ink: #1d2730; --muted: #5d6975; --paper: #fbfaf6; --line: #dde6ee; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; background: var(--paper); color: var(--ink); line-height: 1.6; }
+    header { position: relative; overflow: hidden; min-height: 360px; text-align: center; padding: 84px 20px 150px; background: #fff; color: var(--ink); }
+    header h1 { font-size: clamp(30px, 5.5vw, 48px); letter-spacing: .08em; }
+    header h1, header p { position: relative; z-index: 2; }
+    header .welcome { color: var(--main); font-size: 18px; font-weight: 700; letter-spacing: .3em; }
+    header .byline { margin-top: 10px; font-size: 17px; letter-spacing: .12em; }
+    header img { position: absolute; pointer-events: none; }
+    .orchids { top: 0; left: 0; width: clamp(110px, 24vw, 290px); }
+    .gold { top: 0; right: 0; width: clamp(110px, 24vw, 290px); }
+    .skyline { right: 4%; bottom: 46px; width: clamp(180px, 34vw, 420px); }
+    .waves { left: 0; bottom: 0; width: 100%; height: 72px; z-index: 1; }
+    @media (max-width: 600px) { header { padding: 130px 14px 150px; } .skyline { bottom: 50px; width: 56vw; } }
+    .bar { position: sticky; top: 0; z-index: 2; background: var(--paper); padding: 14px 5%; border-bottom: 2px solid var(--line); }
+    .row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 8px; }
+    button, input { font: inherit; }
+    .row button { border: 1px solid var(--main); background: #fff; color: var(--main); border-radius: 99px; padding: 3px 14px; cursor: pointer; }
+    .row button.on { background: var(--main); color: #fff; }
+    #search { display: block; width: min(420px, 100%); margin: 0 auto; padding: 8px 16px; border: 1px solid #bcd3e6; border-radius: 99px; }
+    #count { text-align: center; color: var(--muted); margin: 18px 0 0; font-size: 14px; }
+    main, .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; padding: 18px 5% 48px; max-width: 1200px; margin: 0 auto; }
+    #nearby { background: #eaf3f9; padding: 32px 0 0; text-align: center; }
+    #nearby h2 { font-size: 22px; }
+    #nearby > p { color: var(--muted); font-size: 14px; margin-bottom: 14px; }
+    #nearby .grid { text-align: left; }
+    article { display: flex; flex-direction: column; background: #fff; border-radius: 14px; padding: 18px; border-top: 4px solid var(--leaf); box-shadow: 0 3px 12px rgba(20,60,100,.09); }
+    article img { width: 100%; height: 170px; object-fit: cover; border-radius: 8px; margin-bottom: 10px; }
+    small { color: var(--main); font-weight: 600; }
+    h3 { color: var(--ink); }
+    article p { color: var(--muted); font-size: 14px; flex: 1; margin: 4px 0 12px; }
+    article div { display: flex; flex-wrap: wrap; gap: 14px; font-size: 14px; }
+    a { color: var(--main); }
+    footer { text-align: center; color: var(--muted); font-size: 13px; padding: 24px; border-top: 2px solid var(--line); }
+  </style>
+</head>
+<body>
+  <header>
+    <img class="orchids" src="art/corner-orchid.svg" alt="">
+    <img class="gold" src="art/corner-gold.svg" alt="">
+    <h1>狮城地图册</h1>
+    <p class="welcome">新加坡欢迎您</p>
+    <p>新加坡的好去处，散落各处的点，一页看完</p>
+    <p class="byline">导游｜茉莉</p>
+    <img class="skyline" src="art/skyline.svg" alt="">
+    <img class="waves" src="art/waves.svg" alt="">
+  </header>
+  <div class="bar">
+    <div class="row" id="types"></div>
+    <input id="search" type="search" placeholder="搜地点或关键词，例如：夜景、亲子" aria-label="搜索地点">
+  </div>
+  <div id="count"></div>
+  <main id="list"></main>
+  <section id="nearby">
+    <h2>顺路去周边</h2>
+    <p>有多一两天，可以从新加坡出发走走</p>
+    <div class="row" id="areas"></div>
+    <div class="grid" id="nearList"></div>
+  </section>
+  <footer>内容仅供参考，营业时间和门票请以官方公布为准。跨境出行前请查询签证和入境要求。<br>本站只做信息展示，不组织、不预订旅游产品。</footer>
+  <script src="places.js"></script>
+  <script>
+    const HOME = "新加坡";
+    const state = { area: "全部", type: "全部", word: "" };
+    const $ = (id) => document.getElementById(id);
+    function el(tag, props = {}, ...children) {
+      const node = Object.assign(document.createElement(tag), props);
+      node.append(...children);
+      return node;
+    }
+    const link = (text, href) => el("a", { textContent: text, href, target: "_blank", rel: "noopener noreferrer" });
+
+    function chips(id, key, list) {
+      const values = ["全部", ...new Set(list)];
+      $(id).replaceChildren(...values.map((v) => el("button", {
+        type: "button", textContent: v, className: state[key] === v ? "on" : "",
+        onclick: () => { state[key] = v; render(); }
+      })));
+    }
+
+    function card(p) {
+      const node = el("article");
+      if (p.img) node.append(el("img", { src: p.img, alt: p.name, loading: "lazy" }));
+      const links = el("div", {},
+        link("小红书搜攻略", "https://www.xiaohongshu.com/search_result?keyword=" + encodeURIComponent(p.name)),
+        link("地图", "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(p.map)));
+      (p.notes || []).forEach((url, i) => links.append(link(p.notes.length > 1 ? "小红书笔记 " + (i + 1) : "小红书笔记", url)));
+      node.append(el("small", { textContent: p.area + " · " + p.type }),
+        el("h3", { textContent: p.name }), el("p", { textContent: p.text }), links);
+      return node;
+    }
+
+    function render() {
+      const main = PLACES.filter((p) => p.area === HOME);
+      const near = PLACES.filter((p) => p.area !== HOME);
+      chips("types", "type", main.map((p) => p.type));
+      chips("areas", "area", near.map((p) => p.area));
+      const word = state.word.trim().toLowerCase();
+      const matches = (p) => (p.name + p.text + p.area + p.type).toLowerCase().includes(word);
+      const found = main.filter((p) => (state.type === "全部" || p.type === state.type) && matches(p));
+      const around = near.filter((p) => (state.area === "全部" || p.area === state.area) && matches(p));
+      $("count").textContent = found.length ? "新加坡 " + found.length + " 个地方" : "新加坡没有找到，换个词试试";
+      if (word && around.length) $("count").textContent += "，周边另有 " + around.length + " 个（见下方）";
+      $("list").replaceChildren(...found.map(card));
+      $("nearList").replaceChildren(...around.map(card));
+    }
+
+    $("search").oninput = (e) => { state.word = e.target.value; render(); };
+    render();
+  </script>
+</body>
+</html>
