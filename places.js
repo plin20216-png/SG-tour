@@ -1,8 +1,8 @@
 // 加地点：复制一行改内容即可。地区和类型写新的名字，页面会自动多出按钮。
-// 可选：notes: ["小红书笔记链接"]，img: "images/照片.jpg"（用自己拍的或已获授权的照片）
+// 可选：info: "地铁站 ｜ 时长 ｜ 是否收费"，tip: "茉莉说的话"，notes: ["小红书笔记链接"]，img: "images/照片.jpg"（用自己拍的或已获授权的照片）
 const PLACES = [
-  { area: "新加坡", type: "景点", name: "滨海湾花园", map: "Gardens by the Bay", notes: ["https://xhslink.com/o/3bDI203GEpk"], text: "超级树和室内冷室，傍晚去可以连着看夜景。" },
-  { area: "新加坡", type: "景点", name: "鱼尾狮公园", map: "Merlion Park Singapore", notes: ["https://xhslink.com/o/4YlVtvlhxzq"], text: "经典打卡点，对面就是滨海湾金沙。" },
+  { area: "新加坡", type: "景点", name: "滨海湾花园", map: "Gardens by the Bay", notes: ["https://xhslink.com/o/3bDI203GEpk"], info: "地铁 Bayfront ｜ 约 3 小时 ｜ 部分收费", tip: "晒天雨天进冷室，植物迷和孩子的天堂。", text: "超级树和室内冷室，傍晚去可以连着看夜景。" },
+  { area: "新加坡", type: "景点", name: "鱼尾狮公园", map: "Merlion Park Singapore", notes: ["https://xhslink.com/o/4YlVtvlhxzq"], tip: "没什么遮阳，早晚去最好。", text: "经典打卡点，对面就是滨海湾金沙。" },
   { area: "新加坡", type: "自然", name: "新加坡植物园", map: "Singapore Botanic Gardens", text: "世界遗产，适合清晨散步和野餐。" },
   { area: "新加坡", type: "自然", name: "麦里芝树顶走道", map: "MacRitchie TreeTop Walk", text: "热带雨林徒步，穿好走的鞋，带足水。" },
   { area: "新加坡", type: "亲子", name: "新加坡动物园", map: "Singapore Zoo", text: "开放式园区，带孩子可以玩大半天。" },
