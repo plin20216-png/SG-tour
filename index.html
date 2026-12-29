@@ -66,6 +66,13 @@
     #result { margin-top: 14px; font-size: 14px; }
     #result a { display: inline-block; margin-top: 8px; }
 
+    #contact { text-align: center; padding: 32px 20px 40px; background: var(--mint); }
+    #contact h2 { font-size: 23px; color: var(--main); letter-spacing: .08em; }
+    #contact p { font-size: 14px; margin-top: 4px; }
+    #contact .wx { font-size: 18px; margin: 10px 0 12px; }
+    #copyWx { height: 40px; padding: 0 28px; border: 0; border-radius: 99px; background: var(--main); color: #fff; cursor: pointer; }
+    header .cta { margin: 14px 4px 0; }
+
     footer { text-align: center; color: var(--muted); font-size: 12px; padding: 24px 20px; border-top: 1px solid var(--line); }
 
     @media (max-width: 600px) {
@@ -87,6 +94,7 @@
     <p>新加坡的好去处，散落各处的点，一页看完</p>
     <p class="byline">导游｜茉莉</p>
     <a class="cta" href="#tour">新加坡私人慢游</a>
+    <a class="cta" href="#contact">联系我们</a>
     <img class="skyline" src="art/skyline.svg" alt="">
     <img class="waves" src="art/waves.svg" alt="">
   </header>
@@ -123,10 +131,16 @@
       <div id="result" hidden></div>
     </form>
   </section>
+  <section id="contact">
+    <h2>联系我们</h2>
+    <p>想问路线、日期或价格，欢迎加微信</p>
+    <p class="wx">微信号：<b>luckymolly99</b></p>
+    <button type="button" id="copyWx">复制微信号</button>
+  </section>
   <footer>内容仅供参考，营业时间和门票请以官方公布为准。跨境出行前请查询签证和入境要求。<br>私人慢游仅限新加坡境内导览；周边地区只作信息介绍，不接受预订。</footer>
-  <script src="contact.js"></script>
   <script src="places.js"></script>
   <script>
+    const CONTACT = { wechat: "luckymolly99", whatsapp: "" };
     const HOME = "新加坡";
     const state = { area: "全部", type: "全部", word: "" };
     const $ = (id) => document.getElementById(id);
@@ -201,6 +215,14 @@
         out.append(tip, copy);
       }
       if (CONTACT.whatsapp) out.append(link("用 WhatsApp 发送", "https://wa.me/" + CONTACT.whatsapp + "?text=" + encodeURIComponent(text)));
+    };
+
+    $("copyWx").onclick = (e) => {
+      const button = e.target;
+      const done = () => { button.textContent = "已复制，去微信添加"; };
+      const manual = () => { button.textContent = "请长按上面的微信号复制"; };
+      if (navigator.clipboard) navigator.clipboard.writeText(CONTACT.wechat).then(done, manual);
+      else manual();
     };
 
     $("search").oninput = (e) => { state.word = e.target.value; render(); };
