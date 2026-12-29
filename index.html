@@ -3,312 +3,264 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Molly SG｜狮城慢游地图册</title>
-  <meta name="claude:search" content="新加坡和周边好去处的中文地点合集。可按类型和地区筛选、搜索地点，并打开地图或小红书笔记。页头是兰花、黄金雨和海浪插图。">
-  <style>
-    :root { --main: #14517f; --mint: #e3f0f9; --ink: #333940; --muted: #67727d; --paper: #f7f9fa; --line: #d6e5f0; }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: ui-rounded, "SF Pro Rounded", "PingFang SC", "HarmonyOS Sans SC", "MiSans", "Microsoft YaHei", sans-serif; background: var(--paper); color: var(--ink); font-size: 16px; line-height: 1.75; }
-
-    header { position: relative; overflow: hidden; min-height: 340px; text-align: center; padding: 80px 20px 130px; background: var(--main); color: #fff; }
-    header h1 { font-size: clamp(26px, 4.6vw, 40px); line-height: 1.4; letter-spacing: .1em; }
-    header h1, header p { position: relative; z-index: 2; }
-    header h1 { text-wrap: balance; word-break: keep-all; }
-    header p { color: #dbe8f3; font-size: 15px; font-weight: 300; }
-    header .byline { margin-top: 8px; letter-spacing: .12em; }
-    header img { position: absolute; pointer-events: none; }
-    .orchids { top: 0; left: 0; width: clamp(90px, 20vw, 240px); opacity: .92; }
-    .gold { top: 0; right: 0; width: clamp(90px, 20vw, 240px); opacity: .92; }
-    .skyline { right: 4%; bottom: 40px; width: clamp(180px, 32vw, 400px); opacity: .75; }
-    .waves { left: 0; bottom: 0; width: 100%; height: 56px; z-index: 1; filter: saturate(.65) brightness(1.12); }
-
-    .bar { position: sticky; top: 0; z-index: 3; background: var(--paper); padding: 14px 5% 12px; border-bottom: 1px solid var(--line); }
-    .row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 10px; }
-    button, input { font: inherit; }
-    .row button { min-width: 84px; height: 38px; padding: 0 16px; border: 1px solid var(--main); border-radius: 99px; background: #fff; color: var(--main); font-size: 15px; cursor: pointer; transition: background-color .25s, color .25s; }
-    .row button:hover { background: var(--mint); }
-    .row button.on { background: var(--main); color: #fff; }
-    button:focus-visible, a:focus-visible { outline: 2px solid var(--main); outline-offset: 2px; }
-    #search { display: block; width: min(440px, 100%); margin: 0 auto; padding: 8px 20px; border: 1px solid var(--line); border-radius: 99px; background: #fff; color: var(--ink); outline: none; transition: border-color .25s, box-shadow .25s; }
-    #search:focus { border-color: var(--main); box-shadow: 0 0 0 3px var(--mint); }
-    #count { text-align: center; color: var(--muted); margin: 20px 0 0; font-size: 14px; }
-
-    main, .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 20px; padding: 20px 5% 48px; max-width: 1200px; margin: 0 auto; }
-    #nearby { background: #edf5fa; padding: 36px 0 0; text-align: center; }
-    #nearby h2 { font-size: 23px; color: var(--main); letter-spacing: .08em; }
-    #nearby > p { color: var(--muted); font-size: 14px; margin: 4px 0 16px; padding: 0 20px; }
-    #nearby > .row { padding: 0 5%; }
-    #nearby .grid { text-align: left; }
-
-    article { display: flex; flex-direction: column; background: #fff; border-radius: 16px; padding: 20px; box-shadow: 0 3px 14px rgba(20, 81, 127, .08); transition: transform .25s ease, box-shadow .25s ease; }
-    article:hover { transform: translateY(-3px); box-shadow: 0 8px 22px rgba(20, 81, 127, .14); }
-    article img { width: 100%; height: 170px; object-fit: cover; border-radius: 10px; margin-bottom: 10px; }
-    small { color: var(--muted); font-size: 12px; }
-    h3 { color: var(--main); font-size: 18px; font-weight: 700; line-height: 1.5; margin-top: 2px; }
-    article p { color: var(--muted); font-size: 15px; line-height: 1.8; flex: 1; margin: 6px 0 14px; }
-    article div { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13px; }
-    a { color: var(--main); text-underline-offset: 3px; }
-    .info { display: block; font-size: 13px; color: var(--muted); margin-bottom: 10px; }
-    .tip { display: block; font-size: 14px; background: var(--mint); border-radius: 10px; padding: 10px 12px; margin-bottom: 14px; }
-    .tip b { color: var(--main); }
-
-    .cta { position: relative; z-index: 2; display: inline-block; margin-top: 14px; padding: 8px 22px; border-radius: 99px; background: #fff; color: var(--main); font-size: 15px; text-decoration: none; }
-    #tour { padding: 40px 5% 44px; max-width: 1200px; margin: 0 auto; text-align: center; }
-    #tour h2 { font-size: 23px; color: var(--main); letter-spacing: .08em; }
-    #tour > p { color: var(--muted); font-size: 14px; margin: 4px 0; }
-    #tour .grid { padding: 20px 0; text-align: left; }
-    #tour article p { margin-bottom: 10px; }
-    #tour article button { height: 38px; border: 1px solid var(--main); border-radius: 99px; background: #fff; color: var(--main); cursor: pointer; }
-    #book { max-width: 520px; margin: 8px auto 0; text-align: left; background: #fff; border-radius: 16px; padding: 22px; box-shadow: 0 3px 14px rgba(20, 81, 127, .08); scroll-margin-top: 180px; }
-    #book label { display: block; font-size: 14px; margin-bottom: 12px; }
-    #book input, #book select, #book textarea { display: block; width: 100%; margin-top: 4px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); font: inherit; }
-    #book .send { width: 100%; height: 44px; border: 0; border-radius: 99px; background: var(--main); color: #fff; cursor: pointer; }
-    #result { margin-top: 14px; font-size: 14px; }
-    #result a { display: inline-block; margin-top: 8px; }
-
-    #contact { text-align: center; padding: 32px 20px 40px; background: var(--mint); }
-    #contact h2 { font-size: 23px; color: var(--main); letter-spacing: .08em; }
-    #contact p { font-size: 14px; margin-top: 4px; }
-    #contact .wx { font-size: 18px; margin: 10px 0 12px; }
-    #copyWx { height: 40px; padding: 0 28px; border: 0; border-radius: 99px; background: var(--main); color: #fff; cursor: pointer; }
-    header .cta { margin: 14px 4px 0; }
-
-    #tabs { display: flex; justify-content: center; gap: 8px; padding: 14px 10px 0; }
-    #tabs button { flex: 1; max-width: 170px; height: 42px; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--muted); font-size: 16px; cursor: pointer; }
-    #tabs button.on { border-bottom-color: var(--main); color: var(--main); font-weight: 700; }
-    .goods > p { text-align: center; color: var(--muted); font-size: 14px; margin-top: 18px; padding: 0 20px; }
-    .goods article p { margin-bottom: 0; }
-
-    #tour h4 { font-size: 18px; color: var(--main); margin: 28px 0 2px; }
-    #tour h4 + p { color: var(--muted); font-size: 14px; }
-    #tour .info { margin-bottom: 6px; }
-    #tour article button { margin-top: auto; }
-
-    footer { text-align: center; color: var(--muted); font-size: 12px; padding: 24px 20px; border-top: 1px solid var(--line); }
-
-    @media (max-width: 600px) {
-      header { padding: 110px 14px 120px; }
-      header h1 { font-size: 26px; letter-spacing: .06em; }
-      header h1 .sep { display: block; height: 0; overflow: hidden; }
-      .skyline { width: 56vw; }
-      .row { gap: 8px; }
-      .row button { min-width: 76px; padding: 0 12px; }
-    }
-    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } article:hover { transform: none; } }
-  </style>
+  <title>新加坡伴手礼之家 · SG Souvenir House</title>
+  <meta name="description" content="新加坡伴手礼之家 —— 精选新加坡特产礼盒，精美包装、免费祝福卡，送得出手。">
+  <meta property="og:title" content="新加坡伴手礼之家 · 送得出手的新加坡礼盒">
+  <meta property="og:description" content="咖椰酱、咸蛋鱼皮、肉骨茶……精选新加坡特产，配好礼盒，写好祝福，直接送人。">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <header>
-    <img class="orchids" src="art/corner-orchid.svg" alt="">
-    <img class="gold" src="art/corner-gold.svg" alt="">
-    <h1>Molly SG<span class="sep">｜</span>狮城慢游地图册</h1>
-    <p>新加坡的好去处，散落各处的点，一页看完</p>
-    <p class="byline">导游｜茉莉</p>
-    <a class="cta" href="#tour">新加坡私人慢游</a>
-    <a class="cta" href="#contact">联系我们</a>
-    <img class="skyline" src="art/skyline.svg" alt="">
-    <img class="waves" src="art/waves.svg" alt="">
+
+  <div class="announce" id="announce"></div>
+
+  <header class="nav">
+    <a href="#top" class="brand">
+      <span class="brand-mark">狮</span>
+      <span class="brand-text">
+        <strong>新加坡伴手礼之家</strong>
+        <small>SG SOUVENIR HOUSE</small>
+      </span>
+    </a>
+    <nav class="nav-links">
+      <a href="#boxes">精选礼盒</a>
+      <a href="#builder">自选礼盒</a>
+      <a href="#custom">企业定制</a>
+      <a href="#howto">购物须知</a>
+      <button class="cart-btn" id="cartBtn" aria-label="购物车">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </nav>
   </header>
-  <nav id="tabs">
-    <button type="button" data-tab="atlas" class="on">景点列表</button>
-    <button type="button" data-tab="buy">必买推荐</button>
-    <button type="button" data-tab="gift">特色伴手礼</button>
-  </nav>
-  <div id="atlas">
-  <div class="bar">
-    <div class="row" id="types"></div>
-    <input id="search" type="search" placeholder="搜地点或关键词，例如：夜景、亲子" aria-label="搜索地点">
-  </div>
-  <div id="count"></div>
-  <main id="list"></main>
-  <section id="nearby">
-    <h2>顺路去周边</h2>
-    <p>有多一两天，可以从新加坡出发走走</p>
-    <div class="row" id="areas"></div>
-    <div class="grid" id="nearList"></div>
-  </section>
-  </div>
-  <section id="buy" class="goods" hidden>
-    <p>实用、好带的日常好物。回国前请查海关入境规定。</p>
-    <div class="grid" id="buyList"></div>
-  </section>
-  <section id="gift" class="goods" hidden>
-    <p>有新加坡味道、适合送人的礼物。</p>
-    <div class="grid" id="giftList"></div>
-  </section>
-  <section id="tour">
-    <h2>新加坡私人慢游</h2>
-    <p>导游茉莉带您和家人，一次只接一组</p>
-    <p>懂长辈节奏 · 途中跟拍 · 温和有耐心</p>
-    <p>手机随手拍，记下到过哪里；用心拍和剪，留住一家人相处的样子。</p>
-    <h4>现场陪同导览（持 STB 导游证）</h4>
-    <p>仅限新加坡境内。不提供车辆接送。</p>
-    <div class="grid" id="guided"></div>
-    <h4>线上行程规划（不含现场陪同）</h4>
-    <p>只提供新加坡行程建议，不代订、不代收机票、酒店和门票款项。</p>
-    <div class="grid" id="online"></div>
-    <h4>路线样例</h4>
-    <p>可按体力、天气和兴趣调整。</p>
-    <div class="grid">
-      <article><small>半日 · 约 4 小时</small><h3>滨海湾轻松走</h3><p>滨海湾花园冷室 → 坐下休息 → 鱼尾狮公园看天际线。</p></article>
-      <article><small>一日 · 约 8 小时</small><h3>长辈友好一日</h3><p>上午博物馆 → 午餐和休息 → 下午滨海湾花园 → 晚上田鸡粥。</p></article>
-      <article><small>半日 · 约 4 小时</small><h3>老街区步行</h3><p>牛车水 → 甘榜格南与哈芝巷，边走边讲。</p></article>
+
+  <!-- 首屏 -->
+  <section class="hero" id="top">
+    <div class="hero-inner">
+      <p class="eyebrow">新加坡特产礼盒 · 原厂正品 · 用心包装</p>
+      <h1>送得出手的<br>新加坡伴手礼</h1>
+      <p class="hero-sub">我们挑好新加坡最有代表性的特产，配好礼盒、写好祝福卡，<br>你只需要选一盒，直接拎去送人。</p>
+      <div class="hero-actions">
+        <a href="#boxes" class="btn btn-primary">挑选礼盒</a>
+        <a href="#builder" class="btn btn-ghost">自己配一盒</a>
+      </div>
+      <ul class="hero-points">
+        <li><b>✓</b> 原厂密封包装</li>
+        <li><b>✓</b> 免费手写祝福卡</li>
+        <li><b>✓</b> 企业 / 婚礼回礼可定制</li>
+      </ul>
     </div>
-    <div id="photoBox" hidden><h4>带团实拍</h4><div class="grid" id="photos"></div></div>
-    <div id="reviewBox" hidden><h4>客人评价</h4><div class="grid" id="reviews"></div></div>
-    <form id="book">
-      <label>怎么称呼您<input name="who" required></label>
-      <label>想去的日期<input name="date" type="date" required></label>
-      <label>人数<input name="size" type="number" min="1" max="20" value="2" required></label>
-      <label>套餐<select name="tour"></select></label>
-      <label>从哪里看到我<select name="from"><option>小红书</option><option>Instagram</option><option>Facebook</option><option>朋友介绍</option><option>其他</option></select></label>
-      <label>备注（长辈、小孩、忌口等）<textarea name="note" rows="3"></textarea></label>
-      <button class="send" type="submit">生成预约信息</button>
-      <div id="result" hidden></div>
-    </form>
+    <div class="hero-art"><img id="heroImg" alt="精选礼盒"></div>
   </section>
-  <section id="contact">
-    <h2>联系我们</h2>
-    <p>想问路线、日期或价格，欢迎加微信</p>
-    <p class="wx">微信号：<b>luckymolly99</b></p>
-    <button type="button" id="copyWx">复制微信号</button>
+
+  <!-- 精选礼盒 -->
+  <section class="block" id="boxes">
+    <div class="section-head">
+      <h2>精选礼盒</h2>
+      <p>按送礼对象挑选，点击查看盒内有什么</p>
+    </div>
+    <div class="filters center-row" id="filters"></div>
+    <div class="grid box-grid" id="box-grid"></div>
   </section>
-  <footer>内容仅供参考，营业时间和门票请以官方公布为准。跨境出行前请查询签证和入境要求。<br>私人慢游仅限新加坡境内导览；周边地区只作信息介绍，不接受预订。</footer>
-  <script src="places.js"></script>
-  <script>
-    const CONTACT = { wechat: "luckymolly99", whatsapp: "" };
-    const HOME = "新加坡";
 
-    // ===== 您可以改这里 =====
-    // 价格写在 price 的引号里，例如 "S$___ / 半天（最多 4 人）"
-    const PACKAGES = [
-      { box: "guided", name: "银发长辈慢游", length: "一日为主，半日可约", price: "打包价（含跟拍和短视频）一日（8 小时）S$400 ｜ 半日（4 小时）S$260，每组最多 4 人，超出另议", text: "少走路、多休息，避开正午，照顾爸妈的节奏。", yes: "陪同讲解、行前沟通路线、途中跟拍照片、一条短视频", no: "车辆接送、交通、门票、餐费" },
-      { box: "guided", name: "家庭亲子慢游", length: "一日为主，半日可约", price: "打包价（含跟拍和短视频）一日（8 小时）S$400 ｜ 半日（4 小时）S$260，每组最多 4 人，超出另议", text: "按孩子年龄安排，玩和休息都留够时间。", yes: "陪同讲解、行前沟通路线、途中跟拍照片、一条短视频", no: "车辆接送、交通、门票、餐费" },
-      { box: "online", name: "线上行程规划包", length: "线上", price: "按天数报价", text: "适合想自由行、但不知道怎么排的家庭。", yes: "一次线上沟通、按天的行程建议、一次修改", no: "现场陪同、代订、代付任何费用" },
-    ];
-    // 只放真实内容，并先征得客人同意。空着时页面上不显示。
-    const PHOTOS = [];   // 例如 { src: "images/1.jpg", alt: "滨海湾花园带团" }
-    const REVIEWS = [];  // 例如 { text: "客人原话", who: "王女士" }
-    // ===== 改到这里为止 =====
-    const state = { area: "全部", type: "全部", word: "" };
-    const $ = (id) => document.getElementById(id);
-    function el(tag, props = {}, ...children) {
-      const node = Object.assign(document.createElement(tag), props);
-      node.append(...children);
-      return node;
-    }
-    const link = (text, href) => el("a", { textContent: text, href, target: "_blank", rel: "noopener noreferrer" });
+  <!-- 包装 -->
+  <section class="pack">
+    <div class="section-head">
+      <h2>每一盒都包含</h2>
+    </div>
+    <div class="pack-list" id="packList"></div>
+  </section>
 
-    function chips(id, key, list) {
-      const values = ["全部", ...new Set(list)];
-      $(id).replaceChildren(...values.map((v) => el("button", {
-        type: "button", textContent: v, className: state[key] === v ? "on" : "",
-        onclick: () => { state[key] = v; render(); }
-      })));
-    }
+  <!-- 自选礼盒 -->
+  <section class="block builder" id="builder">
+    <div class="section-head">
+      <h2>自选礼盒</h2>
+      <p>选一个盒子，再挑你想放进去的特产</p>
+    </div>
+    <div class="builder-wrap">
+      <div class="builder-main">
+        <h4 class="b-step"><span>1</span>选盒子大小</h4>
+        <div class="size-list" id="sizeList"></div>
+        <h4 class="b-step"><span>2</span>挑选特产 <small id="capHint"></small></h4>
+        <div class="pick-list" id="pickList"></div>
+      </div>
+      <aside class="builder-sum">
+        <h4>我的礼盒</h4>
+        <div id="diySummary"></div>
+        <label class="card-field">祝福卡内容（免费手写，可不填）
+          <textarea id="diyCard" rows="3" maxlength="80" placeholder="例如：祝新年快乐，身体健康！"></textarea>
+        </label>
+        <button class="btn btn-primary btn-block" id="diyAdd">加入购物车</button>
+      </aside>
+    </div>
+    <!-- 手机版底部浮动条 -->
+    <div class="diy-bar" id="diyBar">
+      <span id="diyBarText"></span>
+      <button class="btn btn-primary" id="diyBarBtn">完成配盒 ↓</button>
+    </div>
+  </section>
 
-    function card(p) {
-      const node = el("article");
-      if (p.img) node.append(el("img", { src: p.img, alt: p.name, loading: "lazy" }));
-      const links = el("div", {},
-        link("地图", "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(p.map)));
-      (p.notes || []).forEach((url, i) => links.append(link(p.notes.length > 1 ? "小红书笔记 " + (i + 1) : "小红书笔记", url)));
-      node.append(el("small", { textContent: p.area + " · " + p.type }),
-        el("h3", { textContent: p.name }), el("p", { textContent: p.text }));
-      if (p.info) node.append(el("span", { className: "info", textContent: p.info }));
-      if (p.tip) node.append(el("span", { className: "tip" }, el("b", { textContent: "茉莉说：" }), p.tip));
-      node.append(links);
-      return node;
-    }
+  <!-- 企业定制 -->
+  <section class="custom" id="custom">
+    <div class="custom-inner">
+      <div>
+        <p class="eyebrow light">CORPORATE & EVENTS</p>
+        <h2>企业 / 活动定制礼盒</h2>
+        <p class="custom-sub" id="customSub"></p>
+        <div class="use-list">
+          <span>🏢 公司送礼 / 年会</span>
+          <span>💍 婚礼回礼</span>
+          <span>👶 满月 / 周岁回礼</span>
+          <span>🎉 活动伴手礼</span>
+        </div>
+        <ul class="custom-points">
+          <li>贴上你的公司 logo 或新人名字</li>
+          <li>定制卡片内容与设计</li>
+          <li>按预算挑选盒内商品</li>
+        </ul>
+      </div>
+      <div class="custom-cta">
+        <p>告诉我们用途、数量和预算<br>我们给你配方案和报价</p>
+        <button class="btn btn-light btn-block" id="openCustom">提交定制需求</button>
+      </div>
+    </div>
+  </section>
 
-    function render() {
-      const main = PLACES.filter((p) => p.area === HOME);
-      const near = PLACES.filter((p) => p.area !== HOME);
-      chips("types", "type", main.map((p) => p.type));
-      chips("areas", "area", near.map((p) => p.area));
-      const word = state.word.trim().toLowerCase();
-      const matches = (p) => (p.name + p.text + p.area + p.type).toLowerCase().includes(word);
-      const found = main.filter((p) => (state.type === "全部" || p.type === state.type) && matches(p));
-      const around = near.filter((p) => (state.area === "全部" || p.area === state.area) && matches(p));
-      $("count").textContent = found.length ? "新加坡 " + found.length + " 个地方" : "新加坡没有找到，换个词试试";
-      if (word && around.length) $("count").textContent += "，周边另有 " + around.length + " 个（见下方）";
-      $("list").replaceChildren(...found.map(card));
-      $("nearList").replaceChildren(...around.map(card));
-    }
+  <!-- 购物须知 -->
+  <section class="block howto" id="howto">
+    <div class="section-head"><h2>购物须知</h2></div>
+    <div class="faq" id="faq"></div>
+  </section>
 
-    const form = $("book");
-    PACKAGES.forEach((p) => {
-      $(p.box).append(el("article", {}, el("small", { textContent: p.length }), el("h3", { textContent: p.name }),
-        el("p", { textContent: p.text }),
-        el("span", { className: "info", textContent: "价格：" + p.price }),
-        el("span", { className: "info", textContent: "包含：" + p.yes }),
-        el("span", { className: "info", textContent: "不包含：" + p.no }),
-        Object.assign(el("button", { type: "button", textContent: "选这个" }), { onclick: () => {
-          form.elements.tour.value = p.name;
-          form.scrollIntoView({ behavior: "smooth" });
-        } })));
-      form.elements.tour.append(el("option", { textContent: p.name }));
-    });
-    form.elements.tour.append(el("option", { textContent: "自己定路线" }));
-    if (PHOTOS.length) { $("photoBox").hidden = false; $("photos").append(...PHOTOS.map((p) => el("article", {}, el("img", { src: p.src, alt: p.alt, loading: "lazy" })))); }
-    if (REVIEWS.length) { $("reviewBox").hidden = false; $("reviews").append(...REVIEWS.map((r) => el("article", {}, el("p", { textContent: r.text }), el("small", { textContent: r.who })))); }
-    if (CONTACT.wechat || CONTACT.whatsapp) $("tour").hidden = false;
-    else { $("tour").hidden = true; document.querySelector(".cta").hidden = true; }
-    form.onsubmit = (e) => {
-      e.preventDefault();
-      const v = Object.fromEntries(new FormData(form));
-      const text = ["茉莉您好，我想预约私人慢游", "称呼：" + v.who, "日期：" + v.date, "人数：" + v.size, "套餐：" + v.tour, "来源：" + v.from, "备注：" + (v.note || "无")].join("\n");
-      const box = el("textarea", { value: text, rows: 7, readOnly: true });
-      const out = $("result");
-      out.replaceChildren(box);
-      out.hidden = false;
-      if (CONTACT.wechat) {
-        const tip = el("p", { textContent: "请复制上面的内容，发到微信：" + CONTACT.wechat });
-        const copy = el("button", { type: "button", className: "send", textContent: "复制预约信息" });
-        copy.onclick = () => {
-          box.select();
-          const done = () => { copy.textContent = "已复制，去微信粘贴发送"; };
-          if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, () => { if (document.execCommand("copy")) done(); });
-          else if (document.execCommand("copy")) done();
-        };
-        out.append(tip, copy);
-      }
-      if (CONTACT.whatsapp) out.append(link("用 WhatsApp 发送", "https://wa.me/" + CONTACT.whatsapp + "?text=" + encodeURIComponent(text)));
-    };
+  <footer class="footer" id="contact">
+    <div class="footer-inner">
+      <div>
+        <strong>新加坡伴手礼之家</strong>
+        <p>SG Souvenir House</p>
+        <button class="share-btn" id="shareBtn">分享给朋友</button>
+      </div>
+      <div id="contactInfo"></div>
+    </div>
+    <p class="copyright">© <span id="year"></span> 新加坡伴手礼之家</p>
+  </footer>
 
-    $("copyWx").onclick = (e) => {
-      const button = e.target;
-      const done = () => { button.textContent = "已复制，去微信添加"; };
-      const manual = () => { button.textContent = "请长按上面的微信号复制"; };
-      if (navigator.clipboard) navigator.clipboard.writeText(CONTACT.wechat).then(done, manual);
-      else manual();
-    };
+  <a class="float-wa" id="floatWa" target="_blank" rel="noopener" aria-label="WhatsApp 咨询">
+    <svg viewBox="0 0 24 24" width="28" height="28" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.2-.8-2.7-1.1-4.4-3.9-4.6-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg>
+  </a>
 
-    // 必买和伴手礼：每行是 [类别, 名称, 一句介绍]，可以直接增删修改
-    const BUY = [
-      ["食品", "咖椰酱", "椰香甜酱，回家抹吐司，就是新加坡早餐的味道。"],
-      ["食品", "班兰蛋糕", "松软清香。保质期短，适合回程当天买。"],
-      ["食品", "南洋咖啡包", "本地咖啡店风味，轻便好带。"],
-      ["食品", "叻沙即食面", "想念当地味道时煮一包。买前看配料表。"],
-      ["日用", "药油和万金油", "本地家庭常备的老牌子，使用前看说明。"],
-    ];
-    const GIFT = [
-      ["饰品", "胡姬花饰品", "以兰花为题材的首饰和摆件，有新加坡特色。"],
-      ["茶礼", "茶叶礼盒", "包装精致，送长辈和同事都合适。"],
-      ["工艺", "娘惹风瓷器", "色彩和花纹来自土生华人文化，小件更好带。"],
-      ["纪念", "鱼尾狮小纪念品", "钥匙扣、冰箱贴，适合分给很多人。"],
-    ];
-    const goods = ([type, name, text]) => el("article", {}, el("small", { textContent: type }), el("h3", { textContent: name }), el("p", { textContent: text }));
-    $("buyList").replaceChildren(...BUY.map(goods));
-    $("giftList").replaceChildren(...GIFT.map(goods));
-    const tabs = document.querySelectorAll("#tabs button");
-    tabs.forEach((button) => button.onclick = () => tabs.forEach((other) => {
-      other.classList.toggle("on", other === button);
-      $(other.dataset.tab).hidden = other !== button;
-    }));
+  <!-- 礼盒详情 -->
+  <div class="modal" id="boxModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-panel product-panel" role="dialog" aria-modal="true">
+      <button class="modal-close" data-close aria-label="关闭">×</button>
+      <div class="product-view">
+        <img id="modalImg" alt="">
+        <button class="nav-arrow prev" id="prevItem" aria-label="上一个">‹</button>
+        <button class="nav-arrow next" id="nextItem" aria-label="下一个">›</button>
+      </div>
+      <div class="product-info">
+        <p class="p-category" id="modalOccasion"></p>
+        <h3 id="modalTitle"></h3>
+        <p class="p-sub" id="modalSub"></p>
+        <p class="p-desc" id="modalDesc"></p>
+        <h5 class="inbox-title">盒内有什么</h5>
+        <ul class="inbox" id="modalItems"></ul>
+        <label class="card-field">祝福卡内容（免费手写，可不填）
+          <textarea id="boxCard" rows="2" maxlength="80" placeholder="例如：生日快乐！"></textarea>
+        </label>
+        <div class="p-buy">
+          <span class="price" id="modalPrice"></span>
+          <div class="qty" id="modalQty">
+            <button type="button" data-step="-1">−</button>
+            <input type="number" min="1" value="1" id="qtyInput">
+            <button type="button" data-step="1">+</button>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-block" id="modalAdd">加入购物车</button>
+      </div>
+    </div>
+  </div>
 
-    $("search").oninput = (e) => { state.word = e.target.value; render(); };
-    render();
-  </script>
+  <!-- 购物车 -->
+  <aside class="drawer" id="cartDrawer" aria-hidden="true">
+    <div class="drawer-backdrop" data-close-cart></div>
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <h3>购物车</h3>
+        <button class="modal-close static" data-close-cart aria-label="关闭">×</button>
+      </div>
+      <div class="drawer-body" id="cartItems"></div>
+      <div class="drawer-foot">
+        <div class="total-row"><span>合计</span><strong id="cartTotal"></strong></div>
+        <p class="ship-note" id="shipNote"></p>
+        <button class="btn btn-primary btn-block" id="checkoutBtn">去下单</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- 下单 -->
+  <div class="modal" id="checkoutModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-panel form-panel" role="dialog" aria-modal="true">
+      <button class="modal-close" data-close aria-label="关闭">×</button>
+      <div id="checkoutWrap">
+        <h3>填写订单信息</h3>
+        <div class="order-summary" id="orderSummary"></div>
+        <form id="checkoutForm" class="form" novalidate>
+          <label>姓名 *<input name="name" required></label>
+          <label>电话 / WhatsApp / 微信号 *<input name="phone" required></label>
+          <label>收货方式 *<select name="delivery" id="deliverySelect"></select></label>
+          <label class="addr-field">收货地址 *<textarea name="address" rows="2"></textarea></label>
+          <label>希望收到日期<input name="date" placeholder="例如：1 月 20 日前（送礼请预留时间）"></label>
+          <label>备注<textarea name="note" rows="2" placeholder="如：需要额外礼袋、分开寄送等"></textarea></label>
+          <p class="form-error"></p>
+          <button type="submit" class="btn btn-primary btn-block">提交订单</button>
+          <p class="form-hint">提交后生成订单，请发送给我们。我们确认库存和运费后再告诉你付款方式，提交订单不会扣款。</p>
+        </form>
+      </div>
+      <div class="success" id="orderSuccess" hidden></div>
+    </div>
+  </div>
+
+  <!-- 定制需求 -->
+  <div class="modal" id="customModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-panel form-panel" role="dialog" aria-modal="true">
+      <button class="modal-close" data-close aria-label="关闭">×</button>
+      <div id="customWrap">
+        <h3>企业 / 活动定制</h3>
+        <p class="muted">填写需求，我们会尽快给你配方案和报价。</p>
+        <form id="customForm" class="form" novalidate>
+          <label>用途 *
+            <select name="use">
+              <option>公司送礼 / 年会</option>
+              <option>婚礼回礼</option>
+              <option>满月 / 周岁回礼</option>
+              <option>活动伴手礼</option>
+              <option>其他</option>
+            </select>
+          </label>
+          <div class="two">
+            <label>数量（盒）*<input name="qty" type="number" min="1" required></label>
+            <label>每盒预算<input name="budget" placeholder="例如：S$40"></label>
+          </div>
+          <label>需要日期<input name="date" placeholder="例如：2 月 10 日"></label>
+          <label>定制需求<textarea name="need" rows="3" placeholder="例如：贴公司 logo、卡片写新人名字、想放哪些商品……"></textarea></label>
+          <label>公司 / 活动名称<input name="company"></label>
+          <div class="two">
+            <label>联系人 *<input name="name" required></label>
+            <label>电话 / WhatsApp / 微信 *<input name="phone" required></label>
+          </div>
+          <p class="form-error"></p>
+          <button type="submit" class="btn btn-primary btn-block">生成定制需求</button>
+        </form>
+      </div>
+      <div class="success" id="customSuccess" hidden></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="js/products.js"></script>
+  <script src="js/app.js"></script>
 </body>
 </html>
