@@ -52,6 +52,20 @@
     .tip { display: block; font-size: 14px; background: var(--mint); border-radius: 10px; padding: 10px 12px; margin-bottom: 14px; }
     .tip b { color: var(--main); }
 
+    .cta { position: relative; z-index: 2; display: inline-block; margin-top: 14px; padding: 8px 22px; border-radius: 99px; background: #fff; color: var(--main); font-size: 15px; text-decoration: none; }
+    #tour { padding: 40px 5% 44px; max-width: 1200px; margin: 0 auto; text-align: center; }
+    #tour h2 { font-size: 23px; color: var(--main); letter-spacing: .08em; }
+    #tour > p { color: var(--muted); font-size: 14px; margin: 4px 0; }
+    #tour .grid { padding: 20px 0; text-align: left; }
+    #tour article p { margin-bottom: 10px; }
+    #tour article button { height: 38px; border: 1px solid var(--main); border-radius: 99px; background: #fff; color: var(--main); cursor: pointer; }
+    #book { max-width: 520px; margin: 8px auto 0; text-align: left; background: #fff; border-radius: 16px; padding: 22px; box-shadow: 0 3px 14px rgba(20, 81, 127, .08); scroll-margin-top: 180px; }
+    #book label { display: block; font-size: 14px; margin-bottom: 12px; }
+    #book input, #book select, #book textarea { display: block; width: 100%; margin-top: 4px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); font: inherit; }
+    #book .send { width: 100%; height: 44px; border: 0; border-radius: 99px; background: var(--main); color: #fff; cursor: pointer; }
+    #result { margin-top: 14px; font-size: 14px; }
+    #result a { display: inline-block; margin-top: 8px; }
+
     footer { text-align: center; color: var(--muted); font-size: 12px; padding: 24px 20px; border-top: 1px solid var(--line); }
 
     @media (max-width: 600px) {
@@ -72,9 +86,11 @@
     <h1>Molly SG<span class="sep">｜</span>狮城慢游地图册</h1>
     <p>新加坡的好去处，散落各处的点，一页看完</p>
     <p class="byline">导游｜茉莉</p>
+    <a class="cta" href="#tour">新加坡私人慢游</a>
     <img class="skyline" src="art/skyline.svg" alt="">
     <img class="waves" src="art/waves.svg" alt="">
   </header>
+  <div id="atlas">
   <div class="bar">
     <div class="row" id="types"></div>
     <input id="search" type="search" placeholder="搜地点或关键词，例如：夜景、亲子" aria-label="搜索地点">
@@ -87,7 +103,28 @@
     <div class="row" id="areas"></div>
     <div class="grid" id="nearList"></div>
   </section>
-  <footer>内容仅供参考，营业时间和门票请以官方公布为准。跨境出行前请查询签证和入境要求。<br>本站只做信息展示，不组织、不预订旅游产品。</footer>
+  </div>
+  <section id="tour">
+    <h2>新加坡私人慢游</h2>
+    <p>导游茉莉带您和家人，一次只接一组</p>
+    <p>仅限新加坡境内。不提供车辆；交通、门票、餐费自理。</p>
+    <div class="grid">
+      <article><small>新加坡 · 半日</small><h3>滨海湾半日慢游</h3><p>约 4 小时。滨海湾花园、鱼尾狮公园，看看天际线，节奏放慢。</p><span class="info">价格：按日期和人数报价</span><button type="button" data-tour="滨海湾半日慢游">选这个</button></article>
+      <article><small>新加坡 · 一日</small><h3>长辈友好一日慢游</h3><p>约 8 小时。博物馆、滨海湾，晚上吃一顿田鸡粥，少走路、多休息。</p><span class="info">价格：按日期和人数报价</span><button type="button" data-tour="长辈友好一日慢游">选这个</button></article>
+      <article><small>新加坡 · 半日</small><h3>老街区步行半日</h3><p>约 4 小时。牛车水、甘榜格南与哈芝巷，边走边讲。</p><span class="info">价格：按日期和人数报价</span><button type="button" data-tour="老街区步行半日">选这个</button></article>
+    </div>
+    <form id="book">
+      <label>怎么称呼您<input name="who" required></label>
+      <label>想去的日期<input name="date" type="date" required></label>
+      <label>人数<input name="size" type="number" min="1" max="20" value="2" required></label>
+      <label>套餐<select name="tour"><option>滨海湾半日慢游</option><option>长辈友好一日慢游</option><option>老街区步行半日</option><option>自己定路线</option></select></label>
+      <label>备注（长辈、小孩、忌口等）<textarea name="note" rows="3"></textarea></label>
+      <button class="send" type="submit">生成预约信息</button>
+      <div id="result" hidden></div>
+    </form>
+  </section>
+  <footer>内容仅供参考，营业时间和门票请以官方公布为准。跨境出行前请查询签证和入境要求。<br>私人慢游仅限新加坡境内导览；周边地区只作信息介绍，不接受预订。</footer>
+  <script src="contact.js"></script>
   <script src="places.js"></script>
   <script>
     const HOME = "新加坡";
@@ -136,6 +173,35 @@
       $("list").replaceChildren(...found.map(card));
       $("nearList").replaceChildren(...around.map(card));
     }
+
+    const form = $("book");
+    if (CONTACT.wechat || CONTACT.whatsapp) $("tour").hidden = false;
+    else { $("tour").hidden = true; document.querySelector(".cta").hidden = true; }
+    document.querySelectorAll("[data-tour]").forEach((b) => b.onclick = () => {
+      form.elements.tour.value = b.dataset.tour;
+      form.scrollIntoView({ behavior: "smooth" });
+    });
+    form.onsubmit = (e) => {
+      e.preventDefault();
+      const v = Object.fromEntries(new FormData(form));
+      const text = ["茉莉您好，我想预约私人慢游", "称呼：" + v.who, "日期：" + v.date, "人数：" + v.size, "套餐：" + v.tour, "备注：" + (v.note || "无")].join("\n");
+      const box = el("textarea", { value: text, rows: 7, readOnly: true });
+      const out = $("result");
+      out.replaceChildren(box);
+      out.hidden = false;
+      if (CONTACT.wechat) {
+        const tip = el("p", { textContent: "请复制上面的内容，发到微信：" + CONTACT.wechat });
+        const copy = el("button", { type: "button", className: "send", textContent: "复制预约信息" });
+        copy.onclick = () => {
+          box.select();
+          const done = () => { copy.textContent = "已复制，去微信粘贴发送"; };
+          if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, () => { if (document.execCommand("copy")) done(); });
+          else if (document.execCommand("copy")) done();
+        };
+        out.append(tip, copy);
+      }
+      if (CONTACT.whatsapp) out.append(link("用 WhatsApp 发送", "https://wa.me/" + CONTACT.whatsapp + "?text=" + encodeURIComponent(text)));
+    };
 
     $("search").oninput = (e) => { state.word = e.target.value; render(); };
     render();
