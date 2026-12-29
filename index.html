@@ -73,6 +73,17 @@
     #copyWx { height: 40px; padding: 0 28px; border: 0; border-radius: 99px; background: var(--main); color: #fff; cursor: pointer; }
     header .cta { margin: 14px 4px 0; }
 
+    #tabs { display: flex; justify-content: center; gap: 8px; padding: 14px 10px 0; }
+    #tabs button { flex: 1; max-width: 170px; height: 42px; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--muted); font-size: 16px; cursor: pointer; }
+    #tabs button.on { border-bottom-color: var(--main); color: var(--main); font-weight: 700; }
+    .goods > p { text-align: center; color: var(--muted); font-size: 14px; margin-top: 18px; padding: 0 20px; }
+    .goods article p { margin-bottom: 0; }
+
+    #tour h4 { font-size: 18px; color: var(--main); margin: 28px 0 2px; }
+    #tour h4 + p { color: var(--muted); font-size: 14px; }
+    #tour .info { margin-bottom: 6px; }
+    #tour article button { margin-top: auto; }
+
     footer { text-align: center; color: var(--muted); font-size: 12px; padding: 24px 20px; border-top: 1px solid var(--line); }
 
     @media (max-width: 600px) {
@@ -98,6 +109,11 @@
     <img class="skyline" src="art/skyline.svg" alt="">
     <img class="waves" src="art/waves.svg" alt="">
   </header>
+  <nav id="tabs">
+    <button type="button" data-tab="atlas" class="on">景点列表</button>
+    <button type="button" data-tab="buy">必买推荐</button>
+    <button type="button" data-tab="gift">特色伴手礼</button>
+  </nav>
   <div id="atlas">
   <div class="bar">
     <div class="row" id="types"></div>
@@ -112,20 +128,40 @@
     <div class="grid" id="nearList"></div>
   </section>
   </div>
+  <section id="buy" class="goods" hidden>
+    <p>实用、好带的日常好物。回国前请查海关入境规定。</p>
+    <div class="grid" id="buyList"></div>
+  </section>
+  <section id="gift" class="goods" hidden>
+    <p>有新加坡味道、适合送人的礼物。</p>
+    <div class="grid" id="giftList"></div>
+  </section>
   <section id="tour">
     <h2>新加坡私人慢游</h2>
     <p>导游茉莉带您和家人，一次只接一组</p>
-    <p>仅限新加坡境内。不提供车辆；交通、门票、餐费自理。</p>
+    <p>懂长辈节奏 · 途中跟拍 · 温和有耐心</p>
+    <p>手机随手拍，记下到过哪里；用心拍和剪，留住一家人相处的样子。</p>
+    <h4>现场陪同导览（持 STB 导游证）</h4>
+    <p>仅限新加坡境内。不提供车辆接送。</p>
+    <div class="grid" id="guided"></div>
+    <h4>线上行程规划（不含现场陪同）</h4>
+    <p>只提供新加坡行程建议，不代订、不代收机票、酒店和门票款项。</p>
+    <div class="grid" id="online"></div>
+    <h4>路线样例</h4>
+    <p>可按体力、天气和兴趣调整。</p>
     <div class="grid">
-      <article><small>新加坡 · 半日</small><h3>滨海湾半日慢游</h3><p>约 4 小时。滨海湾花园、鱼尾狮公园，看看天际线，节奏放慢。</p><span class="info">价格：按日期和人数报价</span><button type="button" data-tour="滨海湾半日慢游">选这个</button></article>
-      <article><small>新加坡 · 一日</small><h3>长辈友好一日慢游</h3><p>约 8 小时。博物馆、滨海湾，晚上吃一顿田鸡粥，少走路、多休息。</p><span class="info">价格：按日期和人数报价</span><button type="button" data-tour="长辈友好一日慢游">选这个</button></article>
-      <article><small>新加坡 · 半日</small><h3>老街区步行半日</h3><p>约 4 小时。牛车水、甘榜格南与哈芝巷，边走边讲。</p><span class="info">价格：按日期和人数报价</span><button type="button" data-tour="老街区步行半日">选这个</button></article>
+      <article><small>半日 · 约 4 小时</small><h3>滨海湾轻松走</h3><p>滨海湾花园冷室 → 坐下休息 → 鱼尾狮公园看天际线。</p></article>
+      <article><small>一日 · 约 8 小时</small><h3>长辈友好一日</h3><p>上午博物馆 → 午餐和休息 → 下午滨海湾花园 → 晚上田鸡粥。</p></article>
+      <article><small>半日 · 约 4 小时</small><h3>老街区步行</h3><p>牛车水 → 甘榜格南与哈芝巷，边走边讲。</p></article>
     </div>
+    <div id="photoBox" hidden><h4>带团实拍</h4><div class="grid" id="photos"></div></div>
+    <div id="reviewBox" hidden><h4>客人评价</h4><div class="grid" id="reviews"></div></div>
     <form id="book">
       <label>怎么称呼您<input name="who" required></label>
       <label>想去的日期<input name="date" type="date" required></label>
       <label>人数<input name="size" type="number" min="1" max="20" value="2" required></label>
-      <label>套餐<select name="tour"><option>滨海湾半日慢游</option><option>长辈友好一日慢游</option><option>老街区步行半日</option><option>自己定路线</option></select></label>
+      <label>套餐<select name="tour"></select></label>
+      <label>从哪里看到我<select name="from"><option>小红书</option><option>Instagram</option><option>Facebook</option><option>朋友介绍</option><option>其他</option></select></label>
       <label>备注（长辈、小孩、忌口等）<textarea name="note" rows="3"></textarea></label>
       <button class="send" type="submit">生成预约信息</button>
       <div id="result" hidden></div>
@@ -142,6 +178,18 @@
   <script>
     const CONTACT = { wechat: "luckymolly99", whatsapp: "" };
     const HOME = "新加坡";
+
+    // ===== 您可以改这里 =====
+    // 价格写在 price 的引号里，例如 "S$___ / 半天（最多 4 人）"
+    const PACKAGES = [
+      { box: "guided", name: "银发长辈慢游", length: "一日为主，半日可约", price: "打包价（含跟拍和短视频）一日（8 小时）S$400 ｜ 半日（4 小时）S$260，每组最多 4 人，超出另议", text: "少走路、多休息，避开正午，照顾爸妈的节奏。", yes: "陪同讲解、行前沟通路线、途中跟拍照片、一条短视频", no: "车辆接送、交通、门票、餐费" },
+      { box: "guided", name: "家庭亲子慢游", length: "一日为主，半日可约", price: "打包价（含跟拍和短视频）一日（8 小时）S$400 ｜ 半日（4 小时）S$260，每组最多 4 人，超出另议", text: "按孩子年龄安排，玩和休息都留够时间。", yes: "陪同讲解、行前沟通路线、途中跟拍照片、一条短视频", no: "车辆接送、交通、门票、餐费" },
+      { box: "online", name: "线上行程规划包", length: "线上", price: "按天数报价", text: "适合想自由行、但不知道怎么排的家庭。", yes: "一次线上沟通、按天的行程建议、一次修改", no: "现场陪同、代订、代付任何费用" },
+    ];
+    // 只放真实内容，并先征得客人同意。空着时页面上不显示。
+    const PHOTOS = [];   // 例如 { src: "images/1.jpg", alt: "滨海湾花园带团" }
+    const REVIEWS = [];  // 例如 { text: "客人原话", who: "王女士" }
+    // ===== 改到这里为止 =====
     const state = { area: "全部", type: "全部", word: "" };
     const $ = (id) => document.getElementById(id);
     function el(tag, props = {}, ...children) {
@@ -189,16 +237,27 @@
     }
 
     const form = $("book");
+    PACKAGES.forEach((p) => {
+      $(p.box).append(el("article", {}, el("small", { textContent: p.length }), el("h3", { textContent: p.name }),
+        el("p", { textContent: p.text }),
+        el("span", { className: "info", textContent: "价格：" + p.price }),
+        el("span", { className: "info", textContent: "包含：" + p.yes }),
+        el("span", { className: "info", textContent: "不包含：" + p.no }),
+        Object.assign(el("button", { type: "button", textContent: "选这个" }), { onclick: () => {
+          form.elements.tour.value = p.name;
+          form.scrollIntoView({ behavior: "smooth" });
+        } })));
+      form.elements.tour.append(el("option", { textContent: p.name }));
+    });
+    form.elements.tour.append(el("option", { textContent: "自己定路线" }));
+    if (PHOTOS.length) { $("photoBox").hidden = false; $("photos").append(...PHOTOS.map((p) => el("article", {}, el("img", { src: p.src, alt: p.alt, loading: "lazy" })))); }
+    if (REVIEWS.length) { $("reviewBox").hidden = false; $("reviews").append(...REVIEWS.map((r) => el("article", {}, el("p", { textContent: r.text }), el("small", { textContent: r.who })))); }
     if (CONTACT.wechat || CONTACT.whatsapp) $("tour").hidden = false;
     else { $("tour").hidden = true; document.querySelector(".cta").hidden = true; }
-    document.querySelectorAll("[data-tour]").forEach((b) => b.onclick = () => {
-      form.elements.tour.value = b.dataset.tour;
-      form.scrollIntoView({ behavior: "smooth" });
-    });
     form.onsubmit = (e) => {
       e.preventDefault();
       const v = Object.fromEntries(new FormData(form));
-      const text = ["茉莉您好，我想预约私人慢游", "称呼：" + v.who, "日期：" + v.date, "人数：" + v.size, "套餐：" + v.tour, "备注：" + (v.note || "无")].join("\n");
+      const text = ["茉莉您好，我想预约私人慢游", "称呼：" + v.who, "日期：" + v.date, "人数：" + v.size, "套餐：" + v.tour, "来源：" + v.from, "备注：" + (v.note || "无")].join("\n");
       const box = el("textarea", { value: text, rows: 7, readOnly: true });
       const out = $("result");
       out.replaceChildren(box);
@@ -224,6 +283,29 @@
       if (navigator.clipboard) navigator.clipboard.writeText(CONTACT.wechat).then(done, manual);
       else manual();
     };
+
+    // 必买和伴手礼：每行是 [类别, 名称, 一句介绍]，可以直接增删修改
+    const BUY = [
+      ["食品", "咖椰酱", "椰香甜酱，回家抹吐司，就是新加坡早餐的味道。"],
+      ["食品", "班兰蛋糕", "松软清香。保质期短，适合回程当天买。"],
+      ["食品", "南洋咖啡包", "本地咖啡店风味，轻便好带。"],
+      ["食品", "叻沙即食面", "想念当地味道时煮一包。买前看配料表。"],
+      ["日用", "药油和万金油", "本地家庭常备的老牌子，使用前看说明。"],
+    ];
+    const GIFT = [
+      ["饰品", "胡姬花饰品", "以兰花为题材的首饰和摆件，有新加坡特色。"],
+      ["茶礼", "茶叶礼盒", "包装精致，送长辈和同事都合适。"],
+      ["工艺", "娘惹风瓷器", "色彩和花纹来自土生华人文化，小件更好带。"],
+      ["纪念", "鱼尾狮小纪念品", "钥匙扣、冰箱贴，适合分给很多人。"],
+    ];
+    const goods = ([type, name, text]) => el("article", {}, el("small", { textContent: type }), el("h3", { textContent: name }), el("p", { textContent: text }));
+    $("buyList").replaceChildren(...BUY.map(goods));
+    $("giftList").replaceChildren(...GIFT.map(goods));
+    const tabs = document.querySelectorAll("#tabs button");
+    tabs.forEach((button) => button.onclick = () => tabs.forEach((other) => {
+      other.classList.toggle("on", other === button);
+      $(other.dataset.tab).hidden = other !== button;
+    }));
 
     $("search").oninput = (e) => { state.word = e.target.value; render(); };
     render();
